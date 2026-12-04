@@ -10,6 +10,7 @@ import android.widget.TextView;
 
 import com.adsurge.mediation.sample.R;
 import com.adsurge.mediation.sample.SampleAdConfig;
+import com.adsurge.mediation.sample.WindowInsetsUtils;
 
 import com.adsurge.mediation.api.MediationAd;
 import com.adsurge.mediation.api.MediationAdFormat;
@@ -32,6 +33,7 @@ public class BannerAdActivity extends Activity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_banner_ad);
+        WindowInsetsUtils.applySystemBarInsets(this);
 
         initViews();
         setupListeners();
@@ -107,6 +109,9 @@ public class BannerAdActivity extends Activity {
         // See AdsurgeMediation Guidance §8. Replace with real values in production.
         AdSurgeMediationSDK.uploadAttributionInfo("demo_attribution_info");
         mAdView.setDevCustomInfo("demo_custom_info");
+        // Demonstrates setCustomExtras (v1.9.0+): pass a JSON object string through to the ADN Adapter.
+        // Set it before loadAd(); changes made after a load has started only affect the next load.
+        mAdView.setCustomExtras("{\"demo_key\":\"demo_value\"}");
 
         mAdView.loadAd();
     }

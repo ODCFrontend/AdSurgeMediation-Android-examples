@@ -7,9 +7,15 @@
     <string name="action_rewarded">Rewarded Video</string>
     <string name="action_interstitial">Interstitial</string>
     <string name="action_banner">Banner / MREC</string>
+    <string name="action_native">Native</string>
 
     <string name="action_load">Load Ad</string>
     <string name="action_show">Show Ad</string>
+    <string name="action_show_native">Show Ad</string>
+    <string name="action_destroy">Destroy Ad</string>
+    <string name="native_style_basic">Basic style (fill assets manually)</string>
+    <string name="native_style_binder">Assisted style (binder fills assets)</string>
+    <string name="native_ad_label">Ad</string>
     <string name="format_banner">Banner 320x50</string>
     <string name="format_mrec">MREC 300x250</string>
 

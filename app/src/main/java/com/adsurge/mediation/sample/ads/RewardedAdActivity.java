@@ -9,6 +9,7 @@ import android.widget.Toast;
 
 import com.adsurge.mediation.sample.R;
 import com.adsurge.mediation.sample.SampleAdConfig;
+import com.adsurge.mediation.sample.WindowInsetsUtils;
 
 import com.adsurge.mediation.api.ServerSideVerificationOptions;
 import com.adsurge.mediation.api.MediationAd;
@@ -31,6 +32,7 @@ public class RewardedAdActivity extends Activity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_rewarded_ad);
+        WindowInsetsUtils.applySystemBarInsets(this);
 
         initViews();
         setupListeners();
@@ -117,6 +119,9 @@ public class RewardedAdActivity extends Activity {
         // (one-off attribution reporting). See AdsurgeMediation Guidance §8.
         AdSurgeMediationSDK.uploadAttributionInfo("demo_attribution_info");
         mRewardedAd.setDevCustomInfo("demo_custom_info");
+        // Demonstrates setCustomExtras (v1.9.0+): pass a JSON object string through to the ADN Adapter.
+        // Set it before loadAd(); changes made after a load has started only affect the next load.
+        mRewardedAd.setCustomExtras("{\"demo_key\":\"demo_value\"}");
 
         mRewardedAd.loadAd();
     }
