@@ -8,6 +8,7 @@ import android.widget.TextView;
 
 import com.adsurge.mediation.sample.R;
 import com.adsurge.mediation.sample.SampleAdConfig;
+import com.adsurge.mediation.sample.WindowInsetsUtils;
 
 import com.adsurge.mediation.api.MediationAd;
 import com.adsurge.mediation.api.MediationInterstitialAdListener;
@@ -27,6 +28,7 @@ public class InterstitialAdActivity extends Activity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_interstitial_ad);
+        WindowInsetsUtils.applySystemBarInsets(this);
 
         initViews();
         setupListeners();
@@ -87,6 +89,9 @@ public class InterstitialAdActivity extends Activity {
         // See AdsurgeMediation Guidance §8. Replace with real values in production.
         AdSurgeMediationSDK.uploadAttributionInfo("demo_attribution_info");
         mInterstitialAd.setDevCustomInfo("demo_custom_info");
+        // Demonstrates setCustomExtras (v1.9.0+): pass a JSON object string through to the ADN Adapter.
+        // Set it before loadAd(); changes made after a load has started only affect the next load.
+        mInterstitialAd.setCustomExtras("{\"demo_key\":\"demo_value\"}");
 
         mInterstitialAd.loadAd();
     }

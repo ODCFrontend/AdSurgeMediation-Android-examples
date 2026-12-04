@@ -20,6 +20,7 @@
         <activity android:name=".ads.RewardedAdActivity" android:exported="false" />
         <activity android:name=".ads.InterstitialAdActivity" android:exported="false" />
         <activity android:name=".ads.BannerAdActivity" android:exported="false" />
+        <activity android:name=".ads.NativeAdActivity" android:exported="false" />
 
         <!-- Keep tools:node="replace" or the app will crash on launch (G-06) -->
         <meta-data

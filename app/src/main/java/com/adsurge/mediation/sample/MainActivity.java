@@ -10,6 +10,7 @@ import android.widget.Toast;
 
 import com.adsurge.mediation.sample.ads.BannerAdActivity;
 import com.adsurge.mediation.sample.ads.InterstitialAdActivity;
+import com.adsurge.mediation.sample.ads.NativeAdActivity;
 import com.adsurge.mediation.sample.ads.RewardedAdActivity;
 
 import com.adsurge.mediation.api.MediationPrivacyConfiguration;
@@ -34,6 +35,7 @@ public class MainActivity extends Activity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
+        WindowInsetsUtils.applySystemBarInsets(this);
 
         initViews();
         setupPrivacySettings();
@@ -54,6 +56,8 @@ public class MainActivity extends Activity {
                 startActivityIfSdkReady(InterstitialAdActivity.class));
         findViewById(R.id.btn_banner).setOnClickListener(v ->
                 startActivityIfSdkReady(BannerAdActivity.class));
+        findViewById(R.id.btn_native).setOnClickListener(v ->
+                startActivityIfSdkReady(NativeAdActivity.class));
         findViewById(R.id.btn_initialize_sdk).setOnClickListener(v -> initializeSdk());
     }
 

@@ -14,4 +14,6 @@ public final class SampleAdConfig {
     public static final String BANNER_AD_UNIT_ID = "1000139";
 
     public static final String MREC_AD_UNIT_ID = "1000137";
+
+    public static final String NATIVE_AD_UNIT_ID = "1000165";
 }
